@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VN16 Pharmacology — Cute Study Guide &amp; Practice Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF6F4;
+    --card:#FFFFFF;
+    --ink:#3A1226;
+    --ink-soft:#7A5B68;
+    --rose:#D6336C;
+    --rose-deep:#A32357;
+    --petal:#F8CFDC;
+    --petal-pale:#FDEDF2;
+    --mint:#3F9169;
+    --mint-pale:#E4F4EC;
+    --blush-red:#C1355B;
+    --blush-red-pale:#FBE6EC;
+    --lav:#8B6FC9;
+    --lav-pale:#EFE9FB;
+    --peach:#E58A5B;
+    --peach-pale:#FCECE1;
+    --sky:#3E8FB0;
+    --sky-pale:#E4F2F6;
+    --line:#F0D8E1;
+    --shadow: 0 20px 40px -20px rgba(163,35,87,0.25);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 90% -10%, #FCE1EA 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, #FEEFF3 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+  }
+  .wrap{
+    max-width:800px;
+    margin:0 auto;
+    padding:36px 20px 90px;
+  }
+
+  header{ text-align:center; margin-bottom:6px; }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    background:var(--petal-pale);
+    border:1px solid var(--petal);
+    padding:6px 14px;
+    border-radius:999px;
+    font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:clamp(32px,6vw,46px);
+    line-height:1.05;
+    margin:18px 0 6px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{ font-style:italic; color:var(--rose); font-weight:500; }
+  .sub{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    max-width:520px;
+    margin:0 auto;
+    line-height:1.55;
+  }
+
+  .pulse{ width:100%; height:46px; margin:26px 0 18px; }
+  .pulse path{
+    fill:none;
+    stroke:var(--rose);
+    stroke-width:2.4;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  .tabnav{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+  }
+  .tab{
+    appearance:none;
+    border:1.6px solid var(--petal);
+    background:#fff;
+    color:var(--ink-soft);
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    padding:11px 22px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .18s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tab:hover{ border-color:var(--rose); color:var(--rose-deep); }
+  .tab.active{
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    border-color:transparent;
+    color:#fff;
+    box-shadow:0 10px 20px -10px rgba(211,40,105,.5);
+  }
+
+  .view{ display:none; }
+  .view.active{ display:block; }
+
+  .guide-intro{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:22px 26px;
+    margin-bottom:22px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .guide-intro b{ color:var(--rose-deep); }
+
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:26px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.02em;
+    background:var(--petal-pale);
+    border:1px solid var(--petal);
+    color:var(--rose-deep);
+    padding:7px 13px;
+    border-radius:999px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:background .15s ease, transform .1s ease;
+    white-space:nowrap;
+  }
+  .chip:hover{ background:var(--petal); transform:translateY(-1px); }
+
+  details.acc{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:0 12px 28px -18px rgba(163,35,87,.2);
+    margin-bottom:14px;
+    overflow:hidden;
+    scroll-margin-top:20px;
+  }
+  details.acc summary{
+    list-style:none;
+    cursor:pointer;
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:18px;
+  }
+  details.acc summary::-webkit-details-marker{ display:none; }
+  .acc-icon{
+    flex:0 0 auto;
+    width:42px; height:42px;
+    border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px;
+  }
+  .acc-title{ flex:1; }
+  .acc-count{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .chev{
+    flex:0 0 auto;
+    width:22px; height:22px;
+    color:var(--rose-deep);
+    transition:transform .2s ease;
+  }
+  details.acc[open] .chev{ transform:rotate(180deg); }
+  details.acc[open] summary{ border-bottom:1px solid var(--line); }
+
+  .acc-body{
+    padding:6px 24px 22px;
+    font-size:14.5px;
+    line-height:1.65;
+    color:var(--ink);
+  }
+  .acc-body h4{
+    font-family:'Fraunces',serif;
+    font-size:15.5px;
+    color:var(--rose-deep);
+    margin:16px 0 6px;
+  }
+  .acc-body h4:first-child{ margin-top:12px; }
+  .acc-body ul{ margin:6px 0 14px; padding-left:20px; }
+  .acc-body li{ margin-bottom:6px; }
+  .acc-body p{ margin:8px 0 14px; }
+  .note{
+    background:var(--petal-pale);
+    border:1px dashed var(--petal);
+    border-radius:14px;
+    padding:12px 16px;
+    font-size:13.5px;
+    color:#5c2038;
+    margin:14px 0;
+  }
+  .note b{ color:var(--rose-deep); }
+  .warn{
+    background:var(--peach-pale);
+    border:1px dashed #f0c9a8;
+    border-radius:14px;
+    padding:12px 16px;
+    font-size:13.5px;
+    color:#7a3d17;
+    margin:14px 0;
+  }
+  .warn b{ color:var(--peach); }
+  .gap{
+    background:var(--lav-pale);
+    border:1px dashed #d9c8f2;
+    border-radius:14px;
+    padding:12px 16px;
+    font-size:13.5px;
+    color:#4b3775;
+    margin:14px 0;
+  }
+  table.mini{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0 18px;
+    font-size:13.5px;
+  }
+  table.mini th{
+    text-align:left;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color:var(--rose-deep);
+    border-bottom:1.5px solid var(--petal);
+    padding:6px 10px 8px 0;
+  }
+  table.mini td{
+    padding:8px 10px 8px 0;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  table.mini tr:last-child td{ border-bottom:none; }
+  .pillbox{
+    display:inline-block;
+    background:var(--mint-pale);
+    color:var(--mint);
+    border:1px solid #cdeadb;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    font-weight:600;
+    padding:2px 9px;
+    border-radius:999px;
+    margin:2px 4px 2px 0;
+  }
+
+  .ic-rose{ background:var(--petal-pale); color:var(--rose-deep); }
+  .ic-mint{ background:var(--mint-pale); color:var(--mint); }
+  .ic-lav{ background:var(--lav-pale); color:var(--lav); }
+  .ic-peach{ background:var(--peach-pale); color:var(--peach); }
+  .ic-sky{ background:var(--sky-pale); color:var(--sky); }
+
+  .btn{
+    appearance:none;
+    border:none;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:15px;
+    border-radius:999px;
+    padding:14px 26px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{
+    width:100%;
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    color:#fff;
+    box-shadow:0 12px 24px -10px rgba(211,40,105,.55);
+  }
+  .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 16px 28px -10px rgba(211,40,105,.6); }
+  .btn-ghost{
+    background:transparent;
+    border:1.5px solid var(--petal);
+    color:var(--rose-deep);
+  }
+  .btn-ghost:hover{ background:var(--petal-pale); }
+
+  .panel{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:28px;
+  }
+  .start-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:20px 0 26px;
+  }
+  .stat{
+    background:var(--petal-pale);
+    border:1px solid var(--petal);
+    border-radius:14px;
+    padding:14px 10px;
+    text-align:center;
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:26px;
+    color:var(--rose-deep);
+    display:block;
+  }
+  .stat .lbl{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+
+  #quiz{ display:none; }
+  .progress-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:22px 0 10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .progress-track{
+    height:8px;
+    background:var(--petal-pale);
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:22px;
+    border:1px solid var(--petal);
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--rose),var(--rose-deep));
+    border-radius:999px;
+    transition:width .35s ease;
+  }
+
+  .qcard{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:30px 28px 26px;
+  }
+  .tag-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+  }
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    background:var(--mint-pale);
+    color:var(--mint);
+    border:1px solid #cdeadb;
+    padding:5px 12px;
+    border-radius:999px;
+  }
+  .item-no{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .qtext{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:21px;
+    line-height:1.4;
+    margin:0 0 22px;
+  }
+
+  .options{ display:flex; flex-direction:column; gap:11px; }
+  .opt{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    text-align:left;
+    background:#fff;
+    border:1.6px solid var(--line);
+    border-radius:999px;
+    padding:13px 20px;
+    font-size:15px;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+  }
+  .opt:hover{ border-color:var(--rose); background:var(--petal-pale); }
+  .opt .bullet{
+    flex:0 0 auto;
+    width:26px; height:26px;
+    border-radius:50%;
+    border:1.6px solid var(--petal);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    font-size:12.5px;
+    color:var(--rose-deep);
+    background:var(--petal-pale);
+  }
+  .opt.selected{ border-color:var(--rose); background:var(--petal-pale); transform:translateY(-1px); }
+  .opt.correct{ border-color:var(--mint); background:var(--mint-pale); }
+  .opt.correct .bullet{ background:var(--mint); border-color:var(--mint); color:#fff; }
+  .opt.incorrect{ border-color:var(--blush-red); background:var(--blush-red-pale); }
+  .opt.incorrect .bullet{ background:var(--blush-red); border-color:var(--blush-red); color:#fff; }
+  .opt[disabled]{ cursor:default; }
+
+  .rationale{
+    display:none;
+    margin-top:18px;
+    padding:16px 18px;
+    border-radius:16px;
+    background:var(--petal-pale);
+    border:1px solid var(--petal);
+    font-size:14.5px;
+    line-height:1.55;
+    color:#5c2038;
+  }
+  .rationale b{ color:var(--rose-deep); }
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:22px;
+  }
+  .nav-row .btn{ padding:12px 22px; font-size:14px; }
+  .btn-next{
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    color:#fff;
+    box-shadow:0 10px 20px -10px rgba(211,40,105,.55);
+  }
+  .btn-next:disabled{ opacity:.4; cursor:not-allowed; box-shadow:none; }
+  .btn-back{
+    background:transparent;
+    color:var(--ink-soft);
+    border:1.5px solid var(--line);
+  }
+  .btn-back:disabled{ opacity:.35; cursor:not-allowed; }
+
+  #results{ display:none; }
+  .score-hero{ text-align:center; padding:12px 0 6px; }
+  .score-big{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:64px;
+    color:var(--rose-deep);
+    line-height:1;
+  }
+  .score-of{ font-size:18px; color:var(--ink-soft); margin-top:4px; }
+  .score-msg{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:18px;
+    margin-top:12px;
+    color:var(--ink);
+  }
+  .cat-breakdown{ margin-top:26px; }
+  .cat-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:13.5px;
+  }
+  .cat-row:last-child{ border-bottom:none; }
+  .cat-name{ flex:1; color:var(--ink); font-weight:600; }
+  .cat-bar{
+    flex:1.4;
+    height:7px;
+    background:var(--petal-pale);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .cat-bar-fill{ height:100%; background:linear-gradient(90deg,var(--rose),var(--mint)); }
+  .cat-frac{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); width:38px; text-align:right; }
+
+  .missed-list{ margin-top:24px; }
+  .missed-item{
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin-bottom:10px;
+    font-size:13.5px;
+    line-height:1.5;
+  }
+  .missed-item .mq{ font-weight:700; margin-bottom:4px; }
+  .missed-item .ma{ color:var(--mint); }
+  .missed-item .mb{ color:var(--blush-red); text-decoration:line-through; opacity:.8; }
+
+  .result-actions{ display:flex; gap:12px; margin-top:26px; }
+  .result-actions .btn{ flex:1; }
+
+  footer{
+    text-align:center;
+    margin-top:40px;
+    font-size:12px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  .fab{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:46px;height:46px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 24px -8px rgba(211,40,105,.55);
+    cursor:pointer;
+    border:none;
+    font-size:18px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .fab.show{ opacity:1; pointer-events:auto; }
+  .fab:hover{ transform:translateY(-2px); }
+
+  @media (max-width:480px){
+    .qtext{ font-size:19px; }
+    .start-grid{ grid-template-columns:1fr 1fr; }
+    .score-big{ font-size:52px; }
+    details.acc summary{ font-size:16px; padding:15px 16px; }
+    .acc-body{ padding:4px 16px 18px; }
+    .acc-icon{ width:36px;height:36px;font-size:17px;border-radius:12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">VN16 &middot; Pharmacology of Nurses</span>
+    <h1>Your Cute <em>Pharm</em> Cheat Sheet</h1>
+    <p class="sub">Everything from Chapters 7&ndash;8 and your Test 1&ndash;4 guides, organized into one sweet little study set &mdash; plus a 60-question practice test to check yourself before the midterm. 💊✨</p>
+  </header>
+
+  <svg class="pulse" viewBox="0 0 700 46" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 23 L200 23 L222 5 L242 41 L260 15 L276 23 L500 23 L522 8 L542 38 L560 23 L700 23" />
+  </svg>
+
+  <nav class="tabnav">
+    <button class="tab active" id="tab-guide" onclick="showView('guide')">📋 Study Guide</button>
+    <button class="tab" id="tab-quiz" onclick="showView('quiz')">✏️ Practice Test</button>
+  </nav>
+
+  <div class="view active" id="view-guide">
+
+    <div class="guide-intro">
+      Compiled from your Test 1&ndash;4 study guides, course slide decks, and <b>Chapters 7 &amp; 8</b>. Tap any card to open it — gaps still missing from your uploaded materials are called out in lavender note boxes so you know exactly what to double-check elsewhere. 🌸
+    </div>
+
+    <div class="chips" id="chip-row">
+      <a class="chip" data-target="sec-foundations">📋 Foundations</a>
+      <a class="chip" data-target="sec-antiinfectives">🦠 Anti-Infectives</a>
+      <a class="chip" data-target="sec-sulfa">💊 Sulfa &amp; Fluoro</a>
+      <a class="chip" data-target="sec-pcn">🧫 Penicillins</a>
+      <a class="chip" data-target="sec-ceph">🧪 Cephalosporins</a>
+      <a class="chip" data-target="sec-carba">🛡️ Carbapenems</a>
+      <a class="chip" data-target="sec-tetra">🦷 Tetracyclines</a>
+      <a class="chip" data-target="sec-amino">👂 Aminoglycosides</a>
+      <a class="chip" data-target="sec-macro">🫁 Macrolides</a>
+      <a class="chip" data-target="sec-tb">🩺 TB Meds</a>
+      <a class="chip" data-target="sec-antifungal">🍄 Antifungals</a>
+      <a class="chip" data-target="sec-lipid">❤️ Hyperlipidemia</a>
+      <a class="chip" data-target="sec-vaccines">💉 Vaccines</a>
+      <a class="chip" data-target="sec-topical">🧴 Topical &amp; Herbal</a>
+      <a class="chip" data-target="sec-antiparasitic">🔬 Antiparasitic</a>
+      <a class="chip" data-target="sec-nclex">⭐ NCLEX Priority</a>
+    </div>
+
+    <details class="acc" id="sec-foundations" open>
+      <summary><span class="acc-icon ic-rose">📋</span><span class="acc-title">Pharmacology Foundations</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <h4>Sources of medications</h4>
+        <ul>
+          <li><b>Plant:</b> digitalis, morphine, atropine</li>
+          <li><b>Animal:</b> insulin (porcine), heparin</li>
+          <li><b>Laboratory/Synthetic:</b> aspirin, sulfonamides</li>
+          <li><b>Mineral:</b> iron, calcium, potassium</li>
+          <li><b>Microbiological:</b> penicillin, streptomycin</li>
+        </ul>
+        <h4>Nursing Process (ADPIE)</h4>
+        <ul>
+          <li><b>Assessment:</b> collect subjective &amp; objective data (history, exam, labs, vitals)</li>
+          <li><b>Diagnosis:</b> analyze data, identify nursing diagnoses; prioritize with Maslow's hierarchy</li>
+          <li><b>Planning:</b> set SMART goals/outcomes</li>
+          <li><b>Implementation:</b> carry out interventions — independent, dependent, or collaborative</li>
+          <li><b>Evaluation:</b> determine if goals were met, revise plan; ongoing and cyclical</li>
+        </ul>
+        <h4>Six + One Rights</h4>
+        <ul>
+          <li>Right Patient — 2 identifiers (name + DOB or MRN)</li>
+          <li>Right Drug — compare label to MAR three times</li>
+          <li>Right Dose — calculate carefully; verify high-alert drugs with pharmacist</li>
+          <li>Right Route, Right Time — scheduled frequency rules</li>
+          <li>Right Documentation — chart after giving, never before</li>
+          <li>Right Reason — confirm drug fits the diagnosis</li>
+        </ul>
+        <h4>Before / During / After administration</h4>
+        <ul>
+          <li><b>Before:</b> check allergies, verify 6+1 rights, assess ability to take med, check contraindications</li>
+          <li><b>During:</b> aseptic technique, 2 identifiers, check label 3 times</li>
+          <li><b>After:</b> document immediately, monitor for effects, teach patient</li>
+        </ul>
+        <h4>Safety &amp; administration basics</h4>
+        <ul>
+          <li>Watch for sound-alike/look-alike drugs (SALAD); never leave meds unattended</li>
+          <li>Use bar-coded/unit-dose systems; Joint Commission Patient Safety Goals tie to Medicare/Medicaid funding</li>
+          <li>Oral meds: assess swallow, give 6–8 oz water, stay until swallowed, never crush enteric-coated/sustained-release</li>
+          <li>Transdermal: rotate sites, remove old patch first, avoid hairy/damaged skin</li>
+        </ul>
+        <div class="note"><b>Remember:</b> document time, dose, route, site, and response — always <i>after</i> administration.</div>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-antiinfectives">
+      <summary><span class="acc-icon ic-mint">🦠</span><span class="acc-title">Anti-Infective Medications</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <p><b>Purpose:</b> treat/eliminate infections from bacteria, fungi, viruses, protozoa, or helminths.</p>
+        <h4>Culture &amp; Sensitivity (C&amp;S)</h4>
+        <p>Obtained <b>before</b> the first antibiotic dose — starting therapy early can mask results, causing the wrong drug choice, treatment failure, and resistance.</p>
+        <h4>Signs &amp; symptoms of infection</h4>
+        <ul><li>Fever, pain, inflammation, drainage, tachycardia, hypotension</li><li>Confusion — especially in older adults, who may not spike a fever</li></ul>
+        <h4>Local vs. systemic</h4>
+        <p>Local = confined to one area. Systemic = spread throughout the body, typically via the bloodstream.</p>
+        <h4>Superinfection</h4>
+        <p>Improper/prolonged antibiotic use disrupts normal flora → secondary infection (e.g., vaginal candidiasis).</p>
+        <h4>Side effect vs. ADR vs. hypersensitivity</h4>
+        <ul>
+          <li><b>Side effect:</b> unintended, predictable, mild</li>
+          <li><b>ADR:</b> any unintended harmful response at a normal therapeutic dose</li>
+          <li><b>Hypersensitivity:</b> immune-mediated, massive histamine release — mild rash up to anaphylaxis</li>
+        </ul>
+        <h4>Hypersensitivity findings by system</h4>
+        <table class="mini">
+          <tr><th>System</th><th>Findings</th></tr>
+          <tr><td>Respiratory</td><td>Wheezing, bronchospasm, dyspnea, laryngeal edema, stridor</td></tr>
+          <tr><td>Cardiovascular</td><td>Hypotension, tachycardia, collapse, weak/thready pulse</td></tr>
+          <tr><td>Skin</td><td>Urticaria, itching, rash, angioedema, flushing, pallor</td></tr>
+          <tr><td>GI</td><td>Nausea, vomiting, cramping, diarrhea</td></tr>
+        </table>
+        <h4>Anaphylaxis</h4>
+        <p>Can be fatal — severe vasodilation, bronchospasm, circulatory collapse → respiratory failure if untreated.</p>
+        <p><b>Treatment:</b> Epinephrine IM (1st line) → maintain airway → O2 → IV fluid bolus → diphenhydramine → methylprednisolone → activate emergency response.</p>
+        <h4>Stevens-Johnson Syndrome (SJS)</h4>
+        <ul>
+          <li>Early S/S: fever, rash on neck/mouth/trunk → blistering, conjunctivitis</li>
+          <li>Medical emergency: rapidly life-threatening, sepsis risk, fluid/electrolyte loss from skin loss</li>
+          <li><b>LVN scope:</b> stop the drug immediately, report to RN/provider via chain of command</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-sulfa">
+      <summary><span class="acc-icon ic-rose">💊</span><span class="acc-title">Sulfonamides &amp; Fluoroquinolones</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <h4>Sulfonamides</h4>
+        <ul>
+          <li>Bacteriostatic. Examples: Silver sulfadiazine (Silvadene), Sulfamethoxazole/Trimethoprim (Bactrim)</li>
+          <li>Teaching: increase fluids; urine may turn orange-yellow; may cause hypoglycemia</li>
+          <li>High risk for Stevens-Johnson Syndrome and TEN — watch skin closely</li>
+        </ul>
+        <h4>Fluoroquinolones</h4>
+        <ul>
+          <li>Uses: lower respiratory, bone/joint, UTIs, skin, STIs (gonorrhea), pseudomembranous colitis</li>
+          <li>Increase fluids to <b>2 L/day</b> — prevents crystalluria/nephrotoxicity</li>
+          <li>Extra monitoring: diabetes, hemodialysis, seizure history, corticosteroid use, CNS disorders, elderly</li>
+          <li><b>Black Box Warning:</b> tendon rupture (especially Achilles)</li>
+          <li>Adverse effects: stomatitis, glossitis, tendonitis, yeast infection, photosensitivity, C. diff, GI upset, CNS confusion (elderly)</li>
+          <li>Teaching: avoid sun, report heel/tendon pain, complete course, hydrate, avoid antacids/calcium/iron/zinc</li>
+          <li>Examples: Ciprofloxacin (Cipro), Levofloxacin (Levaquin), Ofloxacin (Floxin)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-pcn">
+      <summary><span class="acc-icon ic-mint">🧫</span><span class="acc-title">Penicillins</span><span class="acc-count">Ch. 7</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <p>Originally derived from blue mold, now synthetic. <b>Bactericidal</b> — the beta-lactam ring disrupts Penicillin Binding Proteins (PBPs), breaking the cell wall and killing the bacterium. Effective for pneumococci and group A β-hemolytic streptococci. Resistance has led to "superbugs."</p>
+        <h4>5 groups</h4>
+        <ul>
+          <li>Natural Penicillins — very narrow spectrum</li>
+          <li>Penicillinase-Resistant — resist the penicillinase enzyme</li>
+          <li>Aminopenicillins — wider than natural penicillins</li>
+          <li>Penicillin–beta-lactamase inhibitor combos — fight beta-lactamase production</li>
+          <li>Extended-Spectrum — broadest coverage</li>
+        </ul>
+        <h4>Uses</h4>
+        <p>UTIs, septicemia, meningitis, intra-abdominal infections, syphilis, pneumonia/respiratory infections; prophylaxis before procedures (no value against viral/fungal infections).</p>
+        <h4>Adverse reactions</h4>
+        <ul>
+          <li>GI: glossitis, stomatitis, gastritis, N/V/D, abdominal pain</li>
+          <li>Hypersensitivity: rash, urticaria, anaphylaxis, angioedema, bronchospasm, laryngospasm, hypotension</li>
+          <li>Hematologic: anemia, thrombocytopenia, leukopenia, bone marrow depression</li>
+        </ul>
+        <h4>Contraindications &amp; interactions</h4>
+        <table class="mini">
+          <tr><th>Interacting Agent</th><th>Effect</th></tr>
+          <tr><td>Oral contraceptives (estrogen)</td><td>Decreased effectiveness (with ampicillin, PCN V)</td></tr>
+          <tr><td>Tetracyclines</td><td>Decreased penicillin effectiveness</td></tr>
+          <tr><td>Anticoagulants</td><td>Increased bleeding risk (large doses)</td></tr>
+          <tr><td>Beta-blockers</td><td>May increase anaphylaxis risk</td></tr>
+        </table>
+        <div class="note"><b>Caution:</b> sensitivity to penicillin also raises caution for cephalosporins, due to cross-reactivity.</div>
+        <div class="note">🌸 <b>Fun fact:</b> ~30 million people report a penicillin allergy, but skin testing shows ~95% of self-reported cases aren't true allergies (Roach, 2018).</div>
+        <h4>Patient teaching</h4>
+        <ul>
+          <li>Complete the full course, even if symptoms resolve</li>
+          <li>Take oral penicillin (except PCN V &amp; amoxicillin) 1 hr before or 2 hrs after meals, with a full 8 oz glass of water</li>
+          <li>Refrigerate oral suspensions, shake before pouring</li>
+          <li>Take a probiotic; use caution with birth control</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-ceph">
+      <summary><span class="acc-icon ic-lav">🧪</span><span class="acc-title">Cephalosporins</span><span class="acc-count">Ch. 7</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <p>Semi-synthetic, structurally related to penicillins. Names start with <b>Cef, Ceph,</b> or <b>Kef</b>. Classified into 5 generations by effectiveness against gram-positive vs. gram-negative bacteria — newer generations (4th/5th) fight "superbugs" and are limited in the USA.</p>
+        <p><i>Gram-positive</i> = thicker cell wall (like a loose chunky sweater). <i>Gram-negative</i> = thinner but harder-to-penetrate wall (like chain mail) — more resistant to some antibiotics.</p>
+        <h4>Generations &amp; examples</h4>
+        <table class="mini">
+          <tr><th>Gen</th><th>Examples</th></tr>
+          <tr><td>1st</td><td>cephalexin (Keflex), cefazolin (Ancef)</td></tr>
+          <tr><td>2nd</td><td>cefaclor (Raniclor), cefoxitin (Mefoxin), cefuroxime (Zinacef)</td></tr>
+          <tr><td>3rd</td><td>cefoperazone (Cefobid), cefotaxime (Claforan), ceftriaxone (Rocephin)</td></tr>
+          <tr><td>4th</td><td>cefepime (Maxipime)</td></tr>
+          <tr><td>5th</td><td>ceftaroline (Teflaro)</td></tr>
+        </table>
+        <h4>Uses</h4>
+        <p>Prophylaxis (sexual assault, surgery); respiratory infections, otitis media, bone/joint infections, complicated intra-abdominal/GU infections.</p>
+        <h4>Adverse reactions</h4>
+        <p>GI upset, headache, dizziness, malaise, fever, nephrotoxicity, hypersensitivity — rarer but serious: Stevens-Johnson Syndrome, aplastic anemia, toxic epidermal necrolysis.</p>
+        <h4>Contraindications &amp; interactions</h4>
+        <p>Caution with renal/hepatic disease, bleeding disorders, pregnancy (Category B), and known penicillin allergy.</p>
+        <table class="mini">
+          <tr><th>Interacting Drug</th><th>Effect</th></tr>
+          <tr><td>Aminoglycosides</td><td>Increased nephrotoxicity</td></tr>
+          <tr><td>Oral anticoagulants</td><td>Increased bleeding risk</td></tr>
+          <tr><td>Loop diuretics</td><td>Increased cephalosporin blood level</td></tr>
+        </table>
+        <div class="note">Probenecid raises levels of most cephalosporins — <i>except</i> cefoperazone, ceftazidime, and ceftriaxone.</div>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-carba">
+      <summary><span class="acc-icon ic-peach">🛡️</span><span class="acc-title">Carbapenems &amp; Others</span><span class="acc-count">Ch. 7</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <p>Carbapenems, vancomycin, and monobactam drugs all inhibit bacterial cell wall synthesis. Very effective, broad class — reserved for <b>multi-drug resistant (MDR)</b> infections.</p>
+        <h4>Uses</h4>
+        <p>Abdominal infections, endocarditis, septicemia, complicated UTI, complicated skin infections, MRSA, C. difficile.</p>
+        <h4>Adverse reactions</h4>
+        <p>Nausea, vomiting, pseudomembranous colitis, nephrotoxicity, ototoxicity, fever, chills, urticaria, hypotension.</p>
+        <h4>Contraindications, precautions &amp; interactions</h4>
+        <ul>
+          <li>Assess allergies to cephalosporins <b>and</b> penicillins</li>
+          <li>History of renal failure; pregnancy</li>
+          <li>Caution: CNS/seizure disorders, hepatic failure</li>
+          <li>Anticoagulation therapy → increased bleeding risk</li>
+        </ul>
+        <h4>Shared teaching for penicillins &amp; cephalosporins</h4>
+        <ul>
+          <li>Take as prescribed until the provider discontinues therapy — complete the full course</li>
+          <li>Take doses at consistent times each day</li>
+          <li>Avoid alcohol with cephalosporins, including for 3 days after finishing</li>
+          <li>Take a probiotic; use caution with birth control medication</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-tetra">
+      <summary><span class="acc-icon ic-rose">🦷</span><span class="acc-title">Tetracyclines</span><span class="acc-count">Ch. 8</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <p>Natural/semisynthetic compounds; <b>bacteriostatic</b> — inhibit bacterial protein synthesis. Used as a broad-spectrum alternative when penicillin is contraindicated.</p>
+        <h4>Uses</h4>
+        <p>Rickettsial diseases, intestinal amebiasis, skin/soft tissue infections, uncomplicated urethral/endocervical/rectal infections, adjunctive treatment, <i>H. pylori</i>.</p>
+        <h4>Adverse reactions (mostly GI)</h4>
+        <p>Nausea/vomiting, diarrhea, epigastric distress, stomatitis, sore throat, skin rash, photosensitivity.</p>
+        <div class="warn">🚨 <b>Nursing Alert:</b> not given to children under 9 — causes permanent tooth discoloration in the fetus and young children. Prolonged therapy risks bacterial/fungal overgrowth.</div>
+        <p>Use cautiously with impaired renal/hepatic function; may reduce insulin needs in diabetics — monitor glucose closely.</p>
+        <table class="mini">
+          <tr><th>Interacting Drug</th><th>Effect</th></tr>
+          <tr><td>Antacids (Al/Zn/Mg/bismuth)</td><td>Decreased tetracycline effectiveness</td></tr>
+          <tr><td>Oral anticoagulants</td><td>Increased bleeding risk</td></tr>
+          <tr><td>Oral contraceptives</td><td>Decreased effectiveness</td></tr>
+        </table>
+        <div class="note">🥛 <b>Key teaching:</b> dairy/calcium blocks absorption — take tetracyclines <b>1 hr before or 2 hrs after</b> dairy or antacids.</div>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-amino">
+      <summary><span class="acc-icon ic-sky">👂</span><span class="acc-title">Aminoglycosides</span><span class="acc-count">Ch. 8</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <ul>
+          <li>Contraindicated: hypersensitivity, pre-existing hearing loss, myasthenia gravis, parkinsonism, lactation/pregnancy</li>
+          <li>Long-term therapy risk: <b>ototoxicity &amp; nephrotoxicity</b></li>
+          <li>Caution: elderly, renal failure, neuromuscular disorders</li>
+          <li>Interactions: cephalosporins, loop diuretics (both raise nephrotoxicity risk)</li>
+        </ul>
+        <table class="mini">
+          <tr><th>Drug</th><th>Notes</th></tr>
+          <tr><td>amikacin</td><td>Serious infections; not to exceed 1.5 g/day</td></tr>
+          <tr><td>gentamicin</td><td>Same uses as amikacin</td></tr>
+          <tr><td>kanamycin</td><td>Also hepatic coma, suppress intestinal bacteria</td></tr>
+          <tr><td>neomycin</td><td>Preoperative prophylaxis, hepatic coma</td></tr>
+          <tr><td>paromomycin</td><td>Hepatic coma, intestinal amebiasis</td></tr>
+          <tr><td>streptomycin</td><td>Also used for <b>tuberculosis</b></td></tr>
+          <tr><td>tobramycin</td><td>Same uses as amikacin</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-macro">
+      <summary><span class="acc-icon ic-mint">🫁</span><span class="acc-title">Macrolides &amp; Lincosamides</span><span class="acc-count">Ch. 8</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <p>Macrolides cause changes in bacterial protein function and synthesis. Effective for respiratory/genitourinary infections; used as penicillin-allergy prophylaxis before dental/procedures; also treats acne vulgaris and skin infections.</p>
+        <h4>Adverse reactions</h4>
+        <p>Nausea, vomiting, diarrhea, abdominal pain/cramping, pseudomembranous colitis, visual disturbances.</p>
+        <h4>Contraindications</h4>
+        <p>Hypersensitivity, pre-existing liver disease. Caution: liver dysfunction, myasthenia gravis, pregnancy/lactation.</p>
+        <table class="mini">
+          <tr><th>Interacting Drug</th><th>Effect</th></tr>
+          <tr><td>Antacids (kaolin, Al salts, magaldrate)</td><td>Decreased absorption</td></tr>
+          <tr><td>Digoxin</td><td>Increased digoxin serum levels</td></tr>
+          <tr><td>Anticoagulants</td><td>Increased bleeding risk</td></tr>
+        </table>
+        <h4>Examples</h4>
+        <p><span class="pillbox">azithromycin</span><span class="pillbox">clarithromycin</span><span class="pillbox">erythromycin</span><span class="pillbox">fidaxomicin — C. diff</span><span class="pillbox">telithromycin</span></p>
+        <h4>Lincosamides</h4>
+        <p>Clindamycin (Cleocin) and lincomycin (Lincocin) — same general uses as tetracyclines; adverse effects include abdominal pain, esophagitis, N/V/D, rash, pseudomembranous colitis.</p>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-tb">
+      <summary><span class="acc-icon ic-peach">🩺</span><span class="acc-title">Tuberculosis Medications</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <p><b>RIPE:</b> Rifampin, Isoniazid, Pyrazinamide, Ethambutol</p>
+        <ul>
+          <li>Isoniazid: inhibits mycolic acid synthesis; used for active &amp; latent TB</li>
+          <li>Rifampin: bactericidal, inhibits protein synthesis; causes expected <b>orange-red</b> discoloration of body fluids</li>
+          <li>Vitamin B6 with isoniazid: prevents/treats peripheral neuropathy from B6 deficiency (25–50 mg/day prophylactic)</li>
+          <li>Monitor LFTs — signs of liver toxicity: anorexia, malaise, fatigue, nausea, jaundice</li>
+          <li>Pyrazinamide raises uric acid — caution with gout</li>
+        </ul>
+        <p><b>Teaching:</b> complete full course, avoid alcohol, non-hormonal contraception with rifampin. Three negative sputum cultures typically confirm effectiveness (usually 3–6 months).</p>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-antifungal">
+      <summary><span class="acc-icon ic-lav">🍄</span><span class="acc-title">Antifungal Medications</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <ul>
+          <li>Superficial infections: skin, nails, mucous membranes (candidiasis, tinea). Systemic: aspergillosis, cryptococcal meningitis, histoplasmosis</li>
+          <li><b>Amphotericin B</b> ("Amphoterrible"): severe infusion reactions (fever, chills, rigors), nephrotoxicity, hypokalemia, bone marrow suppression — monitor BUN/creatinine, electrolytes, CBC</li>
+          <li><b>Ketoconazole:</b> hepatotoxic — monitor LFTs; contraindicated in pregnancy/lactation</li>
+        </ul>
+        <p><b>Teaching:</b> report hepatotoxicity signs, complete full course, monitor for GI effects.</p>
+        <div class="gap">🌷 <b>Not covered in uploaded materials:</b> HIV/antiviral medications — check your antiviral module notes separately.</div>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-lipid">
+      <summary><span class="acc-icon ic-rose">❤️</span><span class="acc-title">Hyperlipidemia Medications</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <p><b>Atherosclerosis:</b> plaque buildup narrows/hardens arteries, raising BP and MI/stroke risk; ruptured plaques trigger clot formation.</p>
+        <table class="mini">
+          <tr><th>Lipoprotein</th><th>Function</th><th>Goal</th></tr>
+          <tr><td>LDL ("bad")</td><td>Carries cholesterol to arteries — promotes plaque</td><td>&lt;100 mg/dL</td></tr>
+          <tr><td>HDL ("good")</td><td>Carries cholesterol back to liver — protective</td><td>&ge;60 mg/dL</td></tr>
+        </table>
+        <h4>Statins</h4>
+        <p>Inhibit HMG-CoA reductase → less liver cholesterol → more LDL receptors → lower circulating LDL.</p>
+        <ul>
+          <li>Adverse: myopathy/myalgia (most common), rhabdomyolysis (monitor CK), hepatotoxicity</li>
+          <li>Contraindicated: pregnancy (Category X), active liver disease, breastfeeding</li>
+          <li>Interactions: fibrates/niacin ↑ rhabdo risk; grapefruit ↑ statin levels; may ↑ warfarin effect</li>
+          <li><b>Take in the evening</b> — liver makes cholesterol at night (esp. lovastatin/simvastatin)</li>
+          <li>Examples: Atorvastatin (Lipitor), Lovastatin (Mevacor), Rosuvastatin (Crestor), Simvastatin (Zocor)</li>
+        </ul>
+        <div class="warn">🚨 <b>Rhabdomyolysis:</b> severe muscle pain/weakness, dark/tea-colored urine, ↑CK, ↑BUN/creatinine — report immediately.</div>
+        <h4>Other lipid drugs</h4>
+        <ul>
+          <li><b>Bile acid resins:</b> bind bile acids → ↓LDL; watch for fat-soluble vitamin (A,D,E,K) deficiency &amp; constipation</li>
+          <li><b>Niacin:</b> best HDL-raiser; flushing (pre-treat with aspirin, take with food)</li>
+          <li><b>Fibrates:</b> lower triglycerides; avoid combining with statins</li>
+          <li><b>Ezetimibe (Zetia):</b> blocks intestinal cholesterol absorption; adjunct to statins</li>
+          <li><b>PCSK9 inhibitors</b> (Repatha, Praluent): SubQ injection, can lower LDL up to 60%</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-vaccines">
+      <summary><span class="acc-icon ic-sky">💉</span><span class="acc-title">Vaccines &amp; Immunology</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <ul>
+          <li><b>Live vaccines:</b> attenuated organisms — contraindicated in pregnancy &amp; immunocompromised patients</li>
+          <li><b>Killed vaccines:</b> inactivated, cannot cause disease</li>
+          <li><b>Toxoids:</b> inactivated toxins that stimulate antitoxin production</li>
+          <li><b>Immune globulins:</b> passive immunity from antibody-containing solutions</li>
+          <li><b>Antivenins:</b> passive protection against black widow/snake bites</li>
+        </ul>
+        <p>Observe patient for hypersensitivity for about <b>30 minutes</b> post-injection; keep resuscitation equipment ready.</p>
+        <p><b>Document:</b> date, route/site, vaccine type &amp; manufacturer, lot number/expiration, administrator's name &amp; title.</p>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-topical">
+      <summary><span class="acc-icon ic-peach">🧴</span><span class="acc-title">Topical &amp; Herbal Medications</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <h4>Topical</h4>
+        <ul>
+          <li>Local anesthetics (lidocaine): oral viscous lidocaine numbs the swallow reflex — avoid food after use</li>
+          <li>Topical corticosteroids: reduce inflammation; watch for skin atrophy, striae, burning</li>
+          <li>Use gloves, apply a thin layer, avoid eyes/mucous membranes</li>
+        </ul>
+        <h4>Herbal</h4>
+        <ul>
+          <li><b>Garlic:</b> modest LDL/cholesterol reduction; anticoagulant effect — avoid with warfarin/aspirin/NSAIDs; stop 2 weeks pre-surgery</li>
+          <li><b>Tea Tree Oil:</b> topical antimicrobial for cuts/stings/acne — never ingest orally</li>
+          <li><b>Cranberry:</b> may prevent bacterial adhesion to bladder wall — helps UTI prevention</li>
+        </ul>
+        <div class="gap">🌷 <b>Not covered:</b> Keratolytics and acne medications — check your topical module separately.</div>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-antiparasitic">
+      <summary><span class="acc-icon ic-mint">🔬</span><span class="acc-title">Antiparasitic &amp; Infection Review</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <h4>Metronidazole</h4>
+        <ul>
+          <li>Broad-spectrum, bactericidal against anaerobes; treats amebiasis, giardiasis, trichomoniasis</li>
+          <li>Avoid alcohol — disulfiram-like reaction (flushing, vomiting, dyspnea, tachycardia)</li>
+          <li>Inhibits warfarin inactivation → increased bleeding risk, monitor PT/INR</li>
+          <li>Contraindicated in the first trimester of pregnancy</li>
+        </ul>
+        <h4>Infection review table</h4>
+        <table class="mini">
+          <tr><th>Organism</th><th>Treatment class</th></tr>
+          <tr><td>Bacteria (prokaryotic, no nucleus)</td><td>Antibiotics</td></tr>
+          <tr><td>Viruses (need a host cell)</td><td>Antivirals</td></tr>
+          <tr><td>Fungi (yeast/mold-like)</td><td>Antifungals</td></tr>
+          <tr><td>Protozoa (single-celled animals)</td><td>Antiprotozoals</td></tr>
+          <tr><td>Helminths (parasitic worms)</td><td>Anthelmintics</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="acc" id="sec-nclex">
+      <summary><span class="acc-icon ic-rose">⭐</span><span class="acc-title">High-Priority NCLEX Concepts</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="acc-body">
+        <ul>
+          <li>Address life-threatening reactions first (anaphylaxis, SJS) — stop the drug, notify RN/provider, follow chain of command</li>
+          <li>Always apply the 6+1 rights; verify allergies; obtain C&amp;S before antibiotics</li>
+          <li>Insulin &amp; heparin are the highest-alert drugs for deadly outcomes</li>
+          <li>Assess allergy history, current meds, renal/hepatic function, baseline vitals before giving medications</li>
+          <li>Correlate labs (LFTs, BUN/creatinine, CBC) with medication risks</li>
+          <li><b>Cross-reactivity:</b> a penicillin allergy warrants caution with cephalosporins, and vice versa</li>
+        </ul>
+        <div class="gap">🌷 <b>Still open — check separately:</b> HIV/antiviral meds, Keratolytics, Acne medications, Vancomycin-specific details beyond Red Man Syndrome.</div>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="view" id="view-quiz">
+
+    <div class="panel" id="start-panel">
+      <div class="start-grid">
+        <div class="stat"><span class="num">60</span><span class="lbl">Questions</span></div>
+        <div class="stat"><span class="num">17</span><span class="lbl">Topics</span></div>
+        <div class="stat"><span class="num">~25</span><span class="lbl">Min</span></div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">Start practice test</button>
+      <p style="text-align:center;color:var(--ink-soft);font-size:13px;margin:14px 0 0;">Answer, see the rationale, move on — your score and missed items are reviewed at the end.</p>
+    </div>
+
+    <div id="quiz">
+      <div class="progress-row">
+        <span id="progress-label">Item 1 of 60</span>
+        <span id="progress-score">Score so far: 0/0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+      <div class="qcard">
+        <div class="tag-row">
+          <span class="tag" id="q-tag">Foundations</span>
+          <span class="item-no" id="q-no">ITEM 01</span>
+        </div>
+        <p class="qtext" id="q-text"></p>
+        <div class="options" id="q-options"></div>
+        <div class="rationale" id="q-rationale"></div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-back" id="btn-back" onclick="prevQuestion()" disabled>&larr; Back</button>
+        <button class="btn btn-next" id="btn-next" onclick="nextQuestion()" disabled>Next &rarr;</button>
+      </div>
+    </div>
+
+    <div class="panel" id="results">
+      <div class="score-hero">
+        <div class="score-big" id="score-big">0%</div>
+        <div class="score-of" id="score-of">0 of 60 correct</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+
+      <div class="cat-breakdown" id="cat-breakdown"></div>
+
+      <div id="missed-wrap">
+        <h3 style="font-family:'Fraunces',serif;font-size:18px;margin:26px 0 10px;">Review missed questions</h3>
+        <div class="missed-list" id="missed-list"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-ghost" onclick="restartQuiz()">Retake test</button>
+        <button class="btn btn-primary" onclick="window.scrollTo(0,0)">Back to top</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>VN16 &middot; Pharmacology Midterm Study Set &middot; made for studying, not diagnosing 🌸</footer>
+</div>
+
+<button class="fab" id="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+function showView(name){
+  document.getElementById('view-guide').classList.toggle('active', name==='guide');
+  document.getElementById('view-quiz').classList.toggle('active', name==='quiz');
+  document.getElementById('tab-guide').classList.toggle('active', name==='guide');
+  document.getElementById('tab-quiz').classList.toggle('active', name==='quiz');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('chip-row').addEventListener('click', function(e){
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  e.preventDefault();
+  const target = document.getElementById(chip.dataset.target);
+  if(target){
+    target.open = true;
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+});
+
+window.addEventListener('scroll', ()=>{
+  document.getElementById('fab').classList.toggle('show', window.scrollY > 500);
+});
+
+const QUESTIONS = [
+{cat:"Foundations", q:"Which source of medication does insulin (porcine) represent?", opts:["Plant","Animal","Mineral","Laboratory/Synthetic"], answer:1, why:"Insulin (porcine) and heparin are animal-sourced medications."},
+{cat:"Foundations", q:"Which step of the nursing process (ADPIE) involves prioritizing needs using Maslow's hierarchy?", opts:["Assessment","Diagnosis","Planning","Evaluation"], answer:1, why:"During Diagnosis, the nurse analyzes data to identify nursing diagnoses and prioritizes them using Maslow's hierarchy."},
+{cat:"Foundations", q:"Which of the \"6+1 rights\" is fulfilled by documenting after — never before — giving a medication?", opts:["Right Dose","Right Route","Right Documentation","Right Reason"], answer:2, why:"Right Documentation means charting time, dose, route, site, and response immediately after administration."},
+{cat:"Foundations", q:"A drug name that looks very similar to another drug on the unit is an example of what safety concern?", opts:["SALAD (sound-alike/look-alike drugs)","Polypharmacy","Off-label use","Therapeutic index error"], answer:0, why:"Sound-alike/look-alike drugs (SALAD) are a well-known medication error risk factor."},
+{cat:"Foundations", q:"Before giving an oral medication, which action is essential?", opts:["Crush all tablets for easier swallowing","Assess the client's ability to swallow","Give the medication without water","Leave the medication at the bedside"], answer:1, why:"Swallowing ability must be assessed first; enteric-coated/sustained-release forms should never be crushed."},
+{cat:"Foundations", q:"When applying a transdermal patch, the nurse should:", opts:["Apply the new patch over the old one","Remove the old patch first and rotate application sites","Apply it to hairy or damaged skin for better adhesion","Leave old patches in place indefinitely"], answer:1, why:"Old patches must be removed before applying a new one, and sites should be rotated, avoiding hairy or damaged skin."},
+{cat:"Foundations", q:"Which identifiers should be used to verify patient identity before medication administration?", opts:["Room number and diagnosis","Name and date of birth (or MRN)","Physician name and allergy band","Bed number and insurance ID"], answer:1, why:"Two identifiers — name plus DOB or medical record number — are required before every administration."},
+{cat:"Anti-Infectives", q:"Culture and sensitivity (C&S) testing should be obtained:", opts:["After the first dose of antibiotic","Only if the patient requests it","Before the first dose of antibiotic","One week into therapy"], answer:2, why:"Starting antibiotics before C&S is obtained can alter or mask the results, leading to the wrong drug and resistance."},
+{cat:"Anti-Infectives", q:"Which sign of infection is especially important to monitor for in older adults, who may not develop a fever?", opts:["Tachycardia","Confusion","Drainage","Pain"], answer:1, why:"Confusion is a classic atypical infection presentation in older adults, who may not mount a febrile response."},
+{cat:"Anti-Infectives", q:"A patient develops vaginal candidiasis after a prolonged course of antibiotics. This is best described as:", opts:["An allergic reaction","A superinfection","A side effect","Anaphylaxis"], answer:1, why:"Prolonged/improper antibiotic use disrupts normal flora, causing a secondary infection — a superinfection."},
+{cat:"Anti-Infectives", q:"Which of the following is an immune-mediated response involving massive histamine release?", opts:["A side effect","A general adverse drug reaction","A hypersensitivity/allergic reaction","A therapeutic effect"], answer:2, why:"Hypersensitivity reactions are a subset of adverse reactions in which the immune system attacks the drug, releasing histamine."},
+{cat:"Anti-Infectives", q:"A patient receiving IV antibiotics develops wheezing, stridor, and laryngeal edema. Which body system is most affected?", opts:["Gastrointestinal","Cardiovascular","Respiratory","Skin"], answer:2, why:"Wheezing, bronchospasm, stridor, and laryngeal edema are respiratory hypersensitivity findings."},
+{cat:"Anti-Infectives", q:"First-line treatment for anaphylaxis is:", opts:["Diphenhydramine by mouth","Epinephrine IM","Methylprednisolone alone","IV fluids only"], answer:1, why:"Epinephrine IM is the first-line, immediate treatment for anaphylaxis."},
+{cat:"Anti-Infectives", q:"Early signs of Stevens-Johnson Syndrome include:", opts:["Isolated joint pain only","Fever, rash on the neck/mouth/trunk progressing to blistering, and conjunctivitis","Bradycardia only","Hearing loss"], answer:1, why:"SJS begins with fever and a rash that progresses to blistering, often with conjunctival itching."},
+{cat:"Anti-Infectives", q:"An LVN suspects a patient is having a severe drug reaction (possible SJS). The priority action is to:", opts:["Continue the medication and monitor","Stop the medication and notify the RN/provider following the chain of command","Wait until the next scheduled dose to reassess","Document only, no notification needed"], answer:1, why:"The LVN scope requires stopping the suspect medication immediately and notifying the RN or provider."},
+{cat:"Sulfonamides & Fluoroquinolones", q:"Which antibiotic class is bacteriostatic and carries a high risk for Stevens-Johnson Syndrome/TEN?", opts:["Aminoglycosides","Sulfonamides","Carbapenems","Cephalosporins"], answer:1, why:"Sulfonamides are bacteriostatic and carry a notably high risk for SJS and toxic epidermal necrolysis."},
+{cat:"Sulfonamides & Fluoroquinolones", q:"A patient taking a fluoroquinolone should be taught to increase fluid intake to how much per day?", opts:["500 mL","1 L","2 L","4 L"], answer:2, why:"2 L/day (2000 mL) is recommended to prevent crystalluria and nephrotoxicity with fluoroquinolones."},
+{cat:"Sulfonamides & Fluoroquinolones", q:"Which is a Black Box Warning associated with fluoroquinolones?", opts:["Ototoxicity","Tendon rupture","Red Man Syndrome","Tooth discoloration"], answer:1, why:"Fluoroquinolones carry a Black Box Warning for tendon rupture, especially of the Achilles tendon."},
+{cat:"Sulfonamides & Fluoroquinolones", q:"Fluoroquinolones should not be taken with which of the following, due to decreased absorption?", opts:["Water","Dairy, calcium, or antacids","Protein","Fiber"], answer:1, why:"Dairy, antacids, calcium, iron, and zinc all bind fluoroquinolones and reduce their absorption."},
+{cat:"Penicillins", q:"Penicillins work by:", opts:["Inhibiting protein synthesis","Disrupting Penicillin Binding Proteins (PBPs) and breaking the bacterial cell wall via the beta-lactam ring","Blocking folic acid synthesis","Binding to the 30S ribosomal subunit"], answer:1, why:"The beta-lactam ring disrupts PBPs, which are needed for cell wall synthesis and division, killing the bacterial cell."},
+{cat:"Penicillins", q:"Which group of penicillins was developed specifically to combat the narrow spectrum of natural penicillins?", opts:["Penicillinase-Resistant Penicillins","Aminopenicillins","Extended-Spectrum Penicillins","Penicillin–beta-lactamase inhibitor combinations"], answer:1, why:"Aminopenicillins were developed to widen coverage beyond the very narrow spectrum of natural penicillins."},
+{cat:"Penicillins", q:"A patient with a known penicillin allergy should also be assessed cautiously for sensitivity to:", opts:["Tetracyclines","Cephalosporins","Macrolides","Sulfonamides"], answer:1, why:"Penicillins and cephalosporins share structural similarity, so cross-reactivity is a key safety concern."},
+{cat:"Penicillins", q:"Oral penicillin (with the exception of penicillin V and amoxicillin) should be taken:", opts:["With a full meal","1 hour before or 2 hours after meals","Only at bedtime","With dairy products"], answer:1, why:"Most oral penicillins should be taken on an empty stomach — 1 hour before or 2 hours after meals."},
+{cat:"Penicillins", q:"Which hematologic adverse reaction is associated with penicillin therapy?", opts:["Hyperglycemia","Thrombocytopenia","Hyperkalemia","Polycythemia"], answer:1, why:"Penicillins can cause anemia, thrombocytopenia, leukopenia, and bone marrow depression."},
+{cat:"Penicillins", q:"Approximately what percentage of people who self-report a penicillin allergy are found not to be truly allergic on skin testing?", opts:["25%","50%","75%","95%"], answer:3, why:"Roach (2018): about 95% of self-reported penicillin allergies are not confirmed true allergies on skin testing."},
+{cat:"Penicillins", q:"Which drug interaction is associated with penicillins?", opts:["Increased effectiveness of oral contraceptives","Decreased effectiveness of oral contraceptives (with ampicillin/penicillin V)","Decreased anticoagulant effect","No significant interactions"], answer:1, why:"Ampicillin and penicillin V can decrease the effectiveness of estrogen-containing oral contraceptives."},
+{cat:"Cephalosporins", q:"All cephalosporin generic names typically start with which prefixes?", opts:["Amo, Amp, Pen","Cef, Ceph, Kef","Tetra, Doxy, Mino","Genta, Tobra, Strep"], answer:1, why:"Cephalosporin generic names start with Cef, Ceph, or Kef (e.g., cefazolin, cephalexin, Keflex)."},
+{cat:"Cephalosporins", q:"Cephalosporin generations are classified based on:", opts:["Cost","Route of administration only","Effectiveness against specific strains of bacteria","Year of FDA approval only"], answer:2, why:"Generation classes reflect effectiveness against specific gram-positive vs. gram-negative bacterial strains."},
+{cat:"Cephalosporins", q:"Ceftriaxone (Rocephin) belongs to which cephalosporin generation?", opts:["First","Second","Third","Fifth"], answer:2, why:"Ceftriaxone, along with cefotaxime and cefoperazone, is a third-generation cephalosporin."},
+{cat:"Cephalosporins", q:"Which drug increases the levels of most cephalosporins, except cefoperazone, ceftazidime, and ceftriaxone?", opts:["Probenecid","Warfarin","Digoxin","Metronidazole"], answer:0, why:"Probenecid (Benemid) raises levels of most cephalosporins, with those three exceptions."},
+{cat:"Cephalosporins", q:"Cephalosporins should be used cautiously in patients with all of the following EXCEPT:", opts:["Renal disease","Hepatic impairment","Known penicillin allergy","History of migraine"], answer:3, why:"Renal disease, hepatic impairment, bleeding disorders, pregnancy, and penicillin allergy all warrant caution — migraine history does not."},
+{cat:"Cephalosporins", q:"Gram-negative bacteria are more resistant to some antibiotics because their cell walls are:", opts:["Thicker than gram-positive bacteria","Thinner, but harder to penetrate (like chain mail)","Completely absent","Made of cellulose"], answer:1, why:"Gram-negative bacteria have thinner but harder-to-penetrate walls, contributing to antibiotic resistance."},
+{cat:"Carbapenems", q:"Carbapenems are typically reserved for:", opts:["Mild uncomplicated UTIs","Multi-drug resistant (MDR) bacterial infections","Viral infections","First-line outpatient therapy"], answer:1, why:"Carbapenems are a very effective, broad-spectrum class reserved for MDR bacterial infections."},
+{cat:"Carbapenems", q:"Along with carbapenems, which two other drug classes play a role in inhibiting bacterial cell wall synthesis?", opts:["Tetracyclines and macrolides","Vancomycin and monobactam drugs","Sulfonamides and aminoglycosides","Fluoroquinolones and TB drugs"], answer:1, why:"Carbapenems, vancomycin, and monobactam drugs all inhibit bacterial cell wall synthesis."},
+{cat:"Tetracyclines", q:"Tetracyclines work by:", opts:["Disrupting the bacterial cell wall","Inhibiting bacterial protein synthesis (bacteriostatic)","Inhibiting folic acid synthesis","Blocking DNA gyrase"], answer:1, why:"Tetracyclines are bacteriostatic and act by inhibiting bacterial protein synthesis."},
+{cat:"Tetracyclines", q:"Tetracyclines are contraindicated in children younger than what age, due to tooth discoloration risk?", opts:["3 years","6 years","9 years","12 years"], answer:2, why:"Tetracyclines are not given to children under 9 years due to permanent tooth discoloration risk."},
+{cat:"Tetracyclines", q:"To maximize absorption, tetracyclines should be taken:", opts:["With a full dairy meal","1 hour before or 2 hours after dairy/calcium products or antacids","Only with iron supplements","Immediately after a magnesium antacid"], answer:1, why:"Dairy, calcium, and certain antacids bind tetracyclines, so spacing doses away from them improves absorption."},
+{cat:"Tetracyclines", q:"Tetracyclines may reduce insulin requirements in patients with diabetes, so the nurse should:", opts:["Discontinue insulin automatically","Monitor blood glucose levels frequently","Double the insulin dose","Ignore glucose monitoring"], answer:1, why:"Because tetracyclines can lower insulin requirements, blood glucose should be checked frequently."},
+{cat:"Tetracyclines", q:"Which adverse effects are most common with tetracyclines?", opts:["Cardiac arrhythmias","Gastrointestinal reactions (nausea, diarrhea, stomatitis, photosensitivity)","Hearing loss","Tooth decay in adults"], answer:1, why:"GI reactions and photosensitivity are the most commonly reported tetracycline adverse effects."},
+{cat:"Aminoglycosides", q:"Aminoglycosides are associated with which two major toxicities with long-term use?", opts:["Hepatotoxicity and cardiotoxicity","Ototoxicity and nephrotoxicity","Neurotoxicity and pulmonary fibrosis","Bone marrow suppression and alopecia"], answer:1, why:"Long-term aminoglycoside therapy carries risk for both ototoxicity and nephrotoxicity."},
+{cat:"Aminoglycosides", q:"Aminoglycosides are contraindicated in patients with:", opts:["Hypertension","Pre-existing hearing loss, myasthenia gravis, or parkinsonism","Seasonal allergies","Mild osteoarthritis"], answer:1, why:"Hypersensitivity, pre-existing hearing loss, myasthenia gravis, and parkinsonism are contraindications."},
+{cat:"Aminoglycosides", q:"Streptomycin, an aminoglycoside, is also used in the treatment of:", opts:["Acne vulgaris","Tuberculosis","Fungal infections","Hyperlipidemia"], answer:1, why:"Streptomycin is notably used for tuberculosis treatment in addition to general susceptible infections."},
+{cat:"Aminoglycosides", q:"Which drug class interacts with aminoglycosides to increase the risk of nephrotoxicity?", opts:["Macrolides","Cephalosporins and loop diuretics","Antacids","Statins"], answer:1, why:"Both cephalosporins and loop diuretics increase nephrotoxicity risk when combined with aminoglycosides."},
+{cat:"Macrolides & Lincosamides", q:"Macrolides act by:", opts:["Disrupting the bacterial cell wall","Causing changes in protein function and synthesis","Inhibiting DNA replication","Blocking folic acid synthesis"], answer:1, why:"Macrolides cause changes in bacterial protein function and synthesis."},
+{cat:"Macrolides & Lincosamides", q:"Macrolides are often used as prophylaxis before dental procedures in patients who are:", opts:["Diabetic","Allergic to penicillin","Immunocompromised","Pregnant"], answer:1, why:"Macrolides are a common prophylactic alternative for patients with a penicillin allergy."},
+{cat:"Macrolides & Lincosamides", q:"Which drug interaction with macrolides increases serum digoxin levels?", opts:["Antacids","Digoxin taken concurrently","Anticoagulants","NSAIDs"], answer:1, why:"Macrolides increase serum digoxin levels when the two are taken together — digoxin levels should be monitored."},
+{cat:"Macrolides & Lincosamides", q:"Fidaxomicin (Dificid), a macrolide, is specifically used to treat diarrhea caused by:", opts:["Salmonella","C. difficile","E. coli","Giardia"], answer:1, why:"Fidaxomicin is used to treat C. difficile–associated diarrhea."},
+{cat:"Macrolides & Lincosamides", q:"Clindamycin belongs to which drug class?", opts:["Aminoglycosides","Lincosamides","Tetracyclines","Sulfonamides"], answer:1, why:"Clindamycin (Cleocin) and lincomycin (Lincocin) are lincosamides."},
+{cat:"Tuberculosis", q:"Which combination of TB medications makes up the \"RIPE\" regimen?", opts:["Rifampin, Isoniazid, Pyrazinamide, Ethambutol","Rifampin, Ibuprofen, Prednisone, Erythromycin","Rifampin, Insulin, Penicillin, Ethambutol","Rifampin, Isoniazid, Probenecid, Erythromycin"], answer:0, why:"RIPE stands for Rifampin, Isoniazid, Pyrazinamide, and Ethambutol."},
+{cat:"Tuberculosis", q:"Vitamin B6 (pyridoxine) is given with isoniazid to prevent:", opts:["Hepatotoxicity","Peripheral neuropathy","Ototoxicity","Nephrotoxicity"], answer:1, why:"Isoniazid can cause a B6 deficiency, leading to peripheral neuropathy; prophylactic B6 prevents this."},
+{cat:"Tuberculosis", q:"Rifampin causes an expected, harmless discoloration of body fluids in what color?", opts:["Blue-green","Orange-red","Black","Yellow"], answer:1, why:"Rifampin causes an expected orange-red discoloration of urine, saliva, sweat, and tears."},
+{cat:"Antifungals", q:"Amphotericin B, nicknamed \"Amphoterrible,\" commonly causes all of the following EXCEPT:", opts:["Fever, chills, rigors","Nephrotoxicity","Hypokalemia","Tooth discoloration"], answer:3, why:"Tooth discoloration is a tetracycline effect, not an Amphotericin B effect. Amphotericin B causes severe infusion reactions, nephrotoxicity, and hypokalemia."},
+{cat:"Hyperlipidemia", q:"Statins are best taken at what time of day, and why?", opts:["Morning, because the stomach is empty","Evening, because the liver makes cholesterol at night","With grapefruit juice for better absorption","On an empty stomach only"], answer:1, why:"The liver synthesizes cholesterol mainly at night, so statins (especially lovastatin/simvastatin) work best taken in the evening."},
+{cat:"Hyperlipidemia", q:"Which lab value should be closely monitored in a patient on statin therapy who reports muscle pain and dark urine?", opts:["TSH","Creatine kinase (CK)","Hemoglobin A1c","PT/INR"], answer:1, why:"Elevated CK, along with muscle pain and dark/tea-colored urine, signals possible rhabdomyolysis."},
+{cat:"Hyperlipidemia", q:"Grapefruit juice increases the risk of statin toxicity because it:", opts:["Increases renal clearance","Inhibits CYP3A4 enzymes, increasing statin blood levels","Decreases drug absorption","Has no significant interaction"], answer:1, why:"Grapefruit juice inhibits CYP3A4, raising statin blood levels and the risk of myopathy/rhabdomyolysis."},
+{cat:"Vaccines & Topicals", q:"Live vaccines are contraindicated in which patient populations?", opts:["Healthy adults","Pregnant and immunocompromised patients","Elderly patients only","Patients with seasonal allergies"], answer:1, why:"Live, attenuated vaccines are contraindicated during pregnancy and in immunocompromised patients."},
+{cat:"Vaccines & Topicals", q:"After administering a vaccine, the patient should be observed for signs of hypersensitivity for approximately:", opts:["5 minutes","15 minutes","30 minutes","2 hours"], answer:2, why:"Patients should be observed for about 30 minutes post-injection, with resuscitation equipment available."},
+{cat:"Vaccines & Topicals", q:"Which topical medication requires the patient to avoid food afterward, due to numbing of the swallowing reflex?", opts:["Topical corticosteroid","Oral viscous lidocaine","Tea tree oil","Silver sulfadiazine"], answer:1, why:"Oral viscous lidocaine numbs the swallowing reflex, raising aspiration risk if food is eaten too soon after."},
+{cat:"Herbal & Antiparasitic", q:"Garlic supplements should not be combined with which of the following, due to increased bleeding risk?", opts:["Acetaminophen","Warfarin, aspirin, NSAIDs, or antiplatelet drugs","Insulin","Antacids"], answer:1, why:"Garlic has an anticoagulant effect and should not be combined with warfarin, aspirin, NSAIDs, or antiplatelet drugs."},
+{cat:"NCLEX Priority", q:"A patient with both a penicillin allergy and a new cephalosporin order should prompt the nurse to:", opts:["Administer as ordered with no further action","Assess for cross-reactivity risk and notify the provider before administering","Substitute a tetracycline automatically","Skip the dose without notifying anyone"], answer:1, why:"Because penicillins and cephalosporins can cross-react, the nurse should assess risk and notify the provider before giving the dose."}
+];
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let answered = new Array(QUESTIONS.length).fill(false);
+
+function startQuiz(){
+  document.getElementById('start-panel').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const item = QUESTIONS[current];
+  document.getElementById('q-tag').textContent = item.cat;
+  document.getElementById('q-no').textContent = 'ITEM ' + String(current+1).padStart(2,'0');
+  document.getElementById('q-text').textContent = item.q;
+  document.getElementById('progress-label').textContent = 'Item ' + (current+1) + ' of ' + QUESTIONS.length;
+
+  const answeredCount = answered.filter(Boolean).length;
+  const correctCount = answers.reduce((acc,a,i)=> acc + (answered[i] && a===QUESTIONS[i].answer ? 1:0),0);
+  document.getElementById('progress-score').textContent = 'Score so far: ' + correctCount + '/' + answeredCount;
+  document.getElementById('progress-fill').style.width = ((current)/QUESTIONS.length*100) + '%';
+
+  const optWrap = document.getElementById('q-options');
+  optWrap.innerHTML='';
+  const letters=['A','B','C','D'];
+  item.opts.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML = '<span class="bullet">'+letters[i]+'</span><span>'+opt+'</span>';
+    btn.onclick = ()=> selectOption(i);
+    optWrap.appendChild(btn);
+  });
+
+  const rat = document.getElementById('q-rationale');
+  rat.style.display='none';
+  rat.innerHTML='';
+
+  document.getElementById('btn-back').disabled = current===0;
+  document.getElementById('btn-next').disabled = !answered[current];
+
+  if(answered[current]){
+    revealAnswer();
+  }
+}
+
+function selectOption(i){
+  if(answered[current]) return;
+  answers[current]=i;
+  answered[current]=true;
+  revealAnswer();
+  document.getElementById('btn-next').disabled = false;
+  const answeredCount = answered.filter(Boolean).length;
+  const correctCount = answers.reduce((acc,a,idx)=> acc + (answered[idx] && a===QUESTIONS[idx].answer ? 1:0),0);
+  document.getElementById('progress-score').textContent = 'Score so far: ' + correctCount + '/' + answeredCount;
+}
+
+function revealAnswer(){
+  const item = QUESTIONS[current];
+  const chosen = answers[current];
+  const opts = document.querySelectorAll('#q-options .opt');
+  opts.forEach((btn,i)=>{
+    btn.disabled = true;
+    if(i===item.answer){ btn.classList.add('correct'); }
+    else if(i===chosen){ btn.classList.add('incorrect'); }
+  });
+  const rat = document.getElementById('q-rationale');
+  const wasRight = chosen === item.answer;
+  rat.innerHTML = '<b>'+(wasRight?'Correct. ':'Not quite. ')+'</b>' + item.why;
+  rat.style.display='block';
+}
+
+function nextQuestion(){
+  if(current < QUESTIONS.length-1){
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion(){
+  if(current>0){
+    current--;
+    renderQuestion();
+  }
+}
+
+function showResults(){
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('results').style.display='block';
+
+  const total = QUESTIONS.length;
+  const correct = answers.reduce((acc,a,i)=> acc + (a===QUESTIONS[i].answer?1:0),0);
+  const pct = Math.round(correct/total*100);
+
+  document.getElementById('score-big').textContent = pct+'%';
+  document.getElementById('score-of').textContent = correct+' of '+total+' correct';
+
+  let msg;
+  if(pct>=90) msg='Chart-topping. You know this material cold.';
+  else if(pct>=80) msg='Strong grasp — polish the missed items below.';
+  else if(pct>=70) msg='Solid start. Review the categories below before test day.';
+  else msg='Good diagnostic run — focus your review on the categories below.';
+  document.getElementById('score-msg').textContent = msg;
+
+  const cats={};
+  QUESTIONS.forEach((item,i)=>{
+    if(!cats[item.cat]) cats[item.cat]={correct:0,total:0};
+    cats[item.cat].total++;
+    if(answers[i]===item.answer) cats[item.cat].correct++;
+  });
+  const catWrap = document.getElementById('cat-breakdown');
+  catWrap.innerHTML='';
+  Object.keys(cats).forEach(cat=>{
+    const c = cats[cat];
+    const p = Math.round(c.correct/c.total*100);
+    const row = document.createElement('div');
+    row.className='cat-row';
+    row.innerHTML = '<span class="cat-name">'+cat+'</span><div class="cat-bar"><div class="cat-bar-fill" style="width:'+p+'%"></div></div><span class="cat-frac">'+c.correct+'/'+c.total+'</span>';
+    catWrap.appendChild(row);
+  });
+
+  const missedWrap = document.getElementById('missed-list');
+  missedWrap.innerHTML='';
+  const missedItems = QUESTIONS.map((item,i)=>({item,i})).filter(o=>answers[o.i]!==o.item.answer);
+  if(missedItems.length===0){
+    document.getElementById('missed-wrap').style.display='none';
+  } else {
+    document.getElementById('missed-wrap').style.display='block';
+    const letters=['A','B','C','D'];
+    missedItems.forEach(o=>{
+      const div = document.createElement('div');
+      div.className='missed-item';
+      div.innerHTML = '<div class="mq">'+o.item.q+'</div>'+
+        '<div>You answered: <span class="mb">'+letters[answers[o.i]]+'. '+o.item.opts[answers[o.i]]+'</span></div>'+
+        '<div>Correct: <span class="ma">'+letters[o.item.answer]+'. '+o.item.opts[o.item.answer]+'</span></div>';
+      missedWrap.appendChild(div);
+    });
+  }
+  document.getElementById('progress-fill').style.width='100%';
+}
+
+function restartQuiz(){
+  current=0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  answered = new Array(QUESTIONS.length).fill(false);
+  document.getElementById('results').style.display='none';
+  document.getElementById('start-panel').style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
